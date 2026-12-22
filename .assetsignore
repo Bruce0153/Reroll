@@ -1,0 +1,23 @@
+# Only files used by the public static site are uploaded.
+*
+!/index.html
+!/favicon.ico
+!/favicon.svg
+!/icon-32.png
+!/icon-180.png
+!/icon-192.png
+!/icon-512.png
+!/site.webmanifest
+!/sw.js
+!/share.jpg
+!/wechat-cover.jpg
+!/offer.json
+!/photos.json
+!/media10/
+!/media10/*.webp
+!/media10/*.jpg
+!/media10/*.jpeg
+!/media10/*.png
+!/media10/*.avif
+!/media10/*.mp3
+!/media10/turn.js
