@@ -22,7 +22,7 @@
 <meta name="wx:share-image" content="https://rerollr2.top/pro/wechat-cover.jpg">
 <link rel="preload" as="image" href="optics/pro-sm.webp" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="image" href="optics/pro.webp" media="(min-width:760.01px)" fetchpriority="high">
-<link rel="stylesheet" href="pro.css?v=15"><script src="pro.js?v=15" defer></script>
+<link rel="stylesheet" href="pro.css?v=16"><script src="pro.js?v=16" defer></script>
 </head>
 <body>
 <img hidden src="wechat-cover.jpg" width="600" height="600" loading="lazy" fetchpriority="low" alt="">
@@ -41,7 +41,7 @@
  <div class="bar">
   <a href="#top" class="brand" aria-label="重映 R2 Pro 返回顶部"><svg aria-hidden="true"><use href="#brand"/></svg><span>RE<span>:</span>ROLL</span></a>
   <nav id="sections" aria-label="产品导航">
-   <a href="#top" aria-current="location">概览</a><a href="#experience">四挡影像</a><a href="#cover">独立拨盖</a><a href="#focus">手动调焦</a><a href="#compare">系列对比</a><a href="#details">产品信息</a>
+   <a href="#top" aria-current="location">概览</a><a href="#experience">四挡影像</a><a href="#cover">独立拨盖</a><a href="#focus">手动调焦</a><a href="#editions">款式与卡口</a><a href="#details">产品信息</a>
   </nav>
   <div class="tools">
    <a href="../" class="other" data-trio aria-label="探索 R2 Trio">R2 <em>Trio</em></a>
@@ -68,7 +68,7 @@
   <div class="product" role="group" aria-label="镜头视角，左右滑动切换">
    <div class="pose angled on">
     <div class="kit three">
-     <picture><source media="(max-width:760px)" srcset="optics/pro-sm.webp"><img src="optics/pro.webp" alt="石墨黑 R2 Pro，素面前盖与橙色拨轮" width="1536" height="1536" fetchpriority="high"></picture>
+     <picture><source media="(max-width:760px)" srcset="optics/pro-sm.webp"><img src="optics/pro.webp" alt="R2 Pro，素面前盖与橙色拨轮" width="1536" height="1536" fetchpriority="high"></picture>
      <button class="toggle" aria-label="拨动橙色拨盖" aria-pressed="true"></button>
      <button class="wheel" aria-label="左右拖动橙色拨轮或点按换挡"></button>
     </div>
@@ -116,8 +116,21 @@
   </div>
   <div class="photobar">
    <div class="take" role="group" aria-label="当前挡位的五张照片"></div>
-   <button class="pull" aria-haspopup="dialog"><svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="2"/><path d="M1 6h22M1 14h22M7 2v4m5-4v4m5-4v4M7 14v4m5-4v4m5-4v4"/></svg>展开胶片</button>
+   <div class="photoStep"><button aria-label="前一张照片"><svg><use href="#next"/></svg></button><button aria-label="后一张照片"><svg><use href="#next"/></svg></button></div>
   </div>
+ </div>
+</section>
+<section id="cinema" aria-label="电影胶片">
+ <div class="reelBox">
+  <div class="deckhead">
+   <div class="filters" role="group" aria-label="按拍法筛选"><button>全部</button><button>街拍</button><button>近摄</button><button>光谱</button><button>针孔</button></div>
+   <div class="deckbuttons">
+    <button aria-label="浏览整卷" class="gridSwitch" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+    <button aria-label="播放胶片" class="rollPlay"><svg><use href="#play"/></svg></button>
+   </div>
+  </div>
+  <div class="projector" tabindex="0" role="group" aria-label="左右滑动或用方向键浏览照片"><div class="stock"></div></div>
+  <div class="deckfoot"><span>RE:ROLL　/　R2 PRO</span><output></output><div><button aria-label="前一格"><svg><use href="#next"/></svg></button><button aria-label="后一格"><svg><use href="#next"/></svg></button></div></div>
  </div>
 </section>
 <section id="cover" aria-label="独立拨盖">
@@ -154,32 +167,25 @@
   <p class="hint">左右拖动调焦环，体验 2 mm 行程</p>
  </div>
 </section>
-<section id="compare" aria-label="系列对比">
- <div class="mid"><p class="kicker">重映 R2 系列</p><h2>你喜欢怎么拍？</h2></div>
- <div class="pair">
-  <article>
-   <a href="../" data-trio aria-label="探索重映 R2 Trio">
-    <div><img data-trio-image width="650" height="568" alt="重映 R2 Trio 素面款"></div>
-    <h3>R2 <em>Trio</em></h3>
-   </a>
-   <p>三枚一次性相机镜片，<br>随手记录日常。</p><a href="../#editions" data-trio class="btn">选配 Trio<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </article>
-  <article>
-   <a href="#top" aria-label="回到重映 R2 Pro 概览">
-    <div><img data-img="pro-sm" width="860" height="860" alt="重映 R2 Pro 石墨黑"></div>
-    <h3>R2 <em>Pro</em></h3>
-   </a>
-   <p>从近摄到针孔，<br>用四种方式看眼前。</p><a href="#buy" class="btn">选配 Pro<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </article>
+<section id="editions" aria-label="款式与卡口">
+ <div class="studio">
+  <div class="visual">
+   <div class="displayCase" aria-label="滑动切换角度" role="group"><img alt="素面 R2 Pro · 斜前方"></div>
+   <div class="poses" role="group" aria-label="外观预览角度"><button>斜前方</button><button>正面</button><button>侧面</button></div>
+  </div>
+  <div class="tailor">
+   <div class="introShell"><p class="kicker">R2 Pro　 /　 外壳设计</p><h2>选一款，带出门。</h2></div>
+   <div class="shells" role="group" aria-label="选择外壳"><button aria-label="素面" aria-pressed="true"><img data-img="pro-sm" width="360" height="360" alt=""><b>素面</b><span>Original</span></button><button aria-label="日晷" aria-pressed="false"><img data-img="sol-sm" width="360" height="360" alt=""><b>日晷</b><span>Sol</span></button><button aria-label="花轮" aria-pressed="false"><img data-img="galette-sm" width="360" height="360" alt=""><b>花轮</b><span>Galette</span></button></div>
+   <p class="shellNote" aria-live="polite"></p>
+   <div class="optHead"><b>机身卡口</b><button class="help" aria-expanded="false" aria-controls="mountGuide">如何确认卡口？</button></div>
+   <p id="mountGuide" hidden>请查看机身说明书的“镜头卡口”一栏。同一品牌的不同系列也可能使用不同卡口。</p>
+   <div class="mounts" role="group" aria-label="选择卡口意向"><button>尼康 Z</button><button>富士 X</button><button>索尼 E</button><button>佳能 RF</button><button>M4/3</button></div>
+   <div class="studioGo">
+    <div><strong aria-live="polite"></strong><small></small></div>
+    <a class="btn" href="#buy">选配这款<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+  </div>
  </div>
- <table class="compareTable" aria-label="R2 Trio 与 R2 Pro 功能对比">
-  <colgroup><col><col class="field"><col></colgroup><thead><tr><th scope="col">R2 Trio</th><th scope="col">功能</th><th scope="col">R2 Pro</th></tr></thead>
-  <tbody>
-   <tr><td><span>富士、柯达</span><i>、</i><span>爱克发、关闭</span></td><th scope="row">挡位</th><td><span>街拍、近摄</span><i>、</i><span>光谱、针孔</span></td></tr>
-   <tr><td>固定焦点</td><th scope="row">对焦</th><td><span>手动调焦</span><i>，</i><span>针孔无需对焦</span></td></tr>
-   <tr><td>拨至关闭挡</td><th scope="row">收起</th><td><span>独立拨盖</span><i>，</i><span>保留拍摄挡位</span></td></tr>
-  </tbody>
- </table>
 </section>
 <section id="details" aria-label="R2 Pro 产品信息">
  <div class="mid"><p class="kicker">产品信息</p><h2>关于 R2 <em>Pro</em></h2></div>
@@ -193,12 +199,12 @@
   </details>
   <details><summary>调焦环能改变焦距吗？</summary><p>调焦环用来改变合焦位置，镜片焦距保持不变。从 0° 转到 72°，前组沿光轴前移 2 mm。刻度表示机械位移，实际拍摄距离取决于所选镜片。针孔挡无需调焦。</p><a href="#focus">转动调焦环 <svg aria-hidden="true"><use href="#arrow"/></svg></a></details>
   <details><summary>需要胶卷或电池吗？</summary><p>都不需要。R2 Pro 是一枚纯机械镜头盖，直接连接微单机身，由相机传感器记录影像。镜片会影响清晰度、眩光和边缘表现，画面的颜色与颗粒也取决于机身设置和后期处理。</p></details>
-  <details><summary>支持哪些机身？现在可以购买吗？</summary><p>R2 Pro 目前处于原型阶段，尚未开放销售。首版以尼康 Z 的法兰距为设计基准，适配机型与上市时间将在实机验证后公布。</p><a href="../#editions" data-trio>查看 Trio 款式与卡口 <svg aria-hidden="true"><use href="#arrow"/></svg></a></details>
+  <details><summary>支持哪些机身？现在可以购买吗？</summary><p>R2 Pro 目前处于原型阶段，尚未开放销售。首版以尼康 Z 的法兰距为设计基准，适配机型与上市时间将在实机验证后公布。</p><a href="#editions">查看款式与卡口 <svg aria-hidden="true"><use href="#arrow"/></svg></a></details>
  </div>
  <p class="disclaimer">产品图为设计渲染，动作为交互演示。影集收录胶片摄影作品与创作效果图，均非 R2 Pro 实拍。</p>
 </section>
 </main>
-<footer><a class="brand" href="#top" aria-label="重映 R2 Pro"><svg aria-hidden="true"><use href="#brand"/></svg><span>RE<span>:</span>ROLL</span></a><a href="../" data-trio>R2 Trio</a><a href="#compare">系列对比</a><a href="#details">产品信息</a><a href="#top">回到顶部 <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+<footer><a class="brand" href="#top" aria-label="重映 R2 Pro"><svg aria-hidden="true"><use href="#brand"/></svg><span>RE<span>:</span>ROLL</span></a><a href="../" data-trio>R2 Trio</a><a href="#editions">款式与卡口</a><a href="#buy">选配 Pro</a><a href="#top">回到顶部 <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
 <dialog id="lightbox" aria-label="四挡画面与拍摄提示">
  <button class="round quit" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
  <div class="large">
@@ -242,20 +248,6 @@
  <div class="filmTools"><button class="run" aria-label="暂停短片"><svg aria-hidden="true"><use href="#pause"/></svg></button><input type="range" aria-label="短片播放进度" min="0" max="18" step=".05" value="0"><output>0:00 / 0:18</output></div>
 </dialog>
 
-<dialog id="cinema" aria-label="电影胶片放映室">
- <div class="reelBox">
-  <div class="deckhead">
-   <div class="filters" role="group" aria-label="按拍法筛选"><button>全部</button><button>街拍</button><button>近摄</button><button>光谱</button><button>针孔</button></div>
-   <div class="deckbuttons">
-    <button aria-label="浏览整卷" class="gridSwitch" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
-    <button aria-label="播放胶片" class="rollPlay"><svg><use href="#play"/></svg></button>
-    <button aria-label="收起胶片" class="quit" autofocus><svg><use href="#close"/></svg></button>
-   </div>
-  </div>
-  <div class="projector" role="group" aria-label="左右滑动或用方向键浏览照片"><div class="stock"></div></div>
-  <div class="deckfoot"><span>RE:ROLL　/　R2 PRO</span><output></output><div><button aria-label="前一格"><svg><use href="#next"/></svg></button><button aria-label="后一格"><svg><use href="#next"/></svg></button></div></div>
- </div>
-</dialog>
 <dialog id="buy" aria-label="选配 R2 Pro">
  <div class="store">
   <div class="storeTop">
@@ -264,14 +256,14 @@
   </div>
   <div class="config">
    <div class="storeVisual">
-    <div class="displayCase"><img alt="石墨黑 R2 Pro 斜前方"></div>
+    <div class="displayCase"><img alt="素面 R2 Pro 斜前方"></div>
     <div class="poses" role="group" aria-label="选配预览角度"><button>斜前方</button><button>正面</button><button>侧面</button></div>
    </div>
    <div class="options">
     <p class="overline">四挡机械镜头盖</p>
     <h1>选配 R2 <em>Pro</em></h1>
-    <div class="optHead"><b>素面配色</b><span>概念预览</span></div>
-    <div class="swatches" role="group" aria-label="选择素面配色"><button><i></i>石墨黑</button><button><i></i>沙丘银</button><button><i></i>松针绿</button></div>
+    <div class="optHead"><b>外壳款式</b><span>R2 Pro</span></div>
+    <div class="shells" role="group" aria-label="选择外壳"><button aria-label="素面" aria-pressed="true"><img data-img="pro-sm" width="360" height="360" alt=""><b>素面</b><span>Original</span></button><button aria-label="日晷" aria-pressed="false"><img data-img="sol-sm" width="360" height="360" alt=""><b>日晷</b><span>Sol</span></button><button aria-label="花轮" aria-pressed="false"><img data-img="galette-sm" width="360" height="360" alt=""><b>花轮</b><span>Galette</span></button></div>
     <div class="optHead"><b>机身卡口</b><button class="help" aria-expanded="false" aria-controls="how">如何确认卡口？</button></div>
     <p id="how" hidden>在相机说明书中查找“镜头卡口”。同品牌也有不同卡口，例如尼康 F 和尼康 Z 不能混用。</p>
     <div class="mounts" role="group" aria-label="选择卡口意向"><button>尼康 Z</button><button>富士 X</button><button>索尼 E</button><button>佳能 RF</button><button>M4/3</button></div>

@@ -1,4 +1,4 @@
-const revision='rr-trio-v15-pro-6b'
+const revision='rr-trio-v16-pro-6c'
 const local=()=>caches.open(revision)
 const scope=self.registration.scope
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
