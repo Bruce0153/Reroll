@@ -71,7 +71,7 @@
  function swipe(el,fn,tap){gesture(el,{end(dx,dy){if(Math.abs(dx)>Math.max(30,Math.abs(dy)))fn(dx<0?1:-1)},tap})}
  if(location.protocol==='file:')all('[data-trio]').forEach(a=>a.href='../index.html'+a.hash);
  else if(isSecureContext&&'serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}),{once:true});
- const header=$('header'),menu=$('#menu'),links=all('nav a,.tools .small');
+ const header=$('header'),menu=$('#menu'),links=all('nav a');
  function expand(open){
    header.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));
    menu.setAttribute('aria-label',open?'收起导航':'展开导航');
@@ -142,7 +142,7 @@
   ['针孔','dot','金属针孔片 · Ø 0.20 mm','把海，拍慢一点。','不用镜片。给一束光，多一点时间。','把相机固定好，让礁石留在画面里。试着延长曝光，看看海浪从什么时候开始，变成一片雾。']
  ];
  const poses=all('.pose'),angles=all('.angles button'),badge=$('.badge');
- const dial=$('.dial'),drum=$('.drum'),marks=all('.drum span'),modes=all('.modes button'),thumbs=all('.strip button');
+ const dial=$('.dial'),drum=$('.drum'),marks=all('.drum span'),modes=all('.modes button');
  const stills=all('.stills img[data-scene]'),caption=$('.caption'),lightbox=$('#lightbox'),big=$('.frame img');
  const picker=$('.picker'),gateButtons=all('.picker button'),handles=all('.toggle');
  let pose=0,wanted=0,gate=1,opened=true,mode=0,spin=0,destination=0,heroVisible=true,coverVisible=false,storyVisible=false;
@@ -159,7 +159,7 @@
      const p=faces[i];p.lens(step<8?16+step:Math.round(slot*4)%16);
      p.mark(Math.round(slot*4)%16);p.gate(step);
    }
-   if(storyVisible&&!small.matches)drum.style.transform='rotate('+(-spin*90)+'deg)';
+   if(storyVisible)drum.style.transform='rotate('+(-spin*90)+'deg)';
  }
  function visibility(el,assign){
    if(!('IntersectionObserver' in window)){assign(true);return}
@@ -192,32 +192,92 @@
  keys($('.angles'),d=>{showPose(wanted+d);angles[wanted].focus()});
  swipe($('.product'),d=>showPose(wanted+d),()=>showPose(wanted+1));
  function describe(el,v){$('.optical',el).replaceChildren(v[0],document.createElement('i'),v[2]);$('h3',el).textContent=v[3]}
+ // The index on the wheel and the index within a roll are independent.
+ const street=[["media10/r2-087.webp", "泳池扶梯边，比出剪刀手的人影", "一次性，也有下一次。", "水面晃了晃，夏天又多了一张。", "The Darkroom", "https://thedarkroom.com/disposable-cameras-top-cameras-reviewed-compared/fujifilm-quick-snap-disposable-camera/", "52% 55%"], ["media10/r2-089.webp", "蓝天与树梢下的摩天轮", "再坐一圈，就到夏天了。", "树梢在下面晃，吊厢慢慢没入蓝天。", "Travis Pettipiece", "https://thedarkroom.com/film/fujifilm-quicksnap-single-use-disposable-camera/photo-gallery/", "50% 43%"], ["media10/r2-094.webp", "旧货店", "旧货店里，时间有颜色。", "一块掉了漆的招牌，把整条街的蓝都借走了。", "Elizabeth White", "https://thedarkroom.com/film/fujifilm-quicksnap-single-use-disposable-camera/photo-gallery/", "50% 50%"], ["media10/r2-091.webp", "飞机舷窗外的一扇机翼", "云层之上，窗边有座。", "机翼划过天边，地面上的事就先放一放。", "The Darkroom", "https://thedarkroom.com/film/fujifilm-quicksnap-single-use-disposable-camera/photo-gallery/", "51% 43%"]];
+ const additions=[
+ ['叶缘的瓢虫和露水','沿着叶脉走。','清晨的露珠还挂在路边。','从叶片背光的一面取景，试着把焦点留在瓢虫靠近你的那只脚上。'],
+ ['浅粉贝壳落在沙粒上','退潮的礼物。','贝壳上的纹路，比浪花细。','让阳光从侧面擦过贝壳。转动调焦环，找出纹路最清楚的那一小段。'],
+ ['暮色中的蒲公英种子','起飞之前。','风停了一秒，绒毛托住了夕阳。','选一块暗背景，等风小一些，让细小的绒毛从背景里亮出来。'],
+ ['蓝色玻璃窗上的霜花','冬天写在窗上。','太阳升起来，枝叶就会消失。','尽量平行于玻璃拍摄，再微调焦点，留住冰晶的轮廓。'],
+ ['蓝调时分的铁路道口与远处灯光','末班车还在远处。','山色暗下来，灯光把夜分成两半。','在安全的公共观景区取景。让远处的点光源落到画面中间，观察两侧的彩带。'],
+ ['夜里咖啡馆的暖光吊灯','留一盏灯。','暖黄的灯丝边，悄悄多了几种颜色。','避开周围的杂光。试试稍微降低曝光，保留灯泡的轮廓。'],
+ ['雨夜骑车人的车灯和倒影','雨刚停。','车灯亮起来，地上也有一条光带。','在路边等车灯经过，构图时把路上的反光一起留下。'],
+ ['蓝色夜空中亮灯的摩天轮','把夜色转一圈。','每一颗小灯，都拖着一点彩色的尾巴。','在天还没全黑时试试，比较多颗小灯与一盏孤灯的光谱。'],
+ ['一座木栈桥伸向雾中的湖面','雾的尽头。','栈桥走到一半，就没有了岸。','固定相机，沿着桥的中线构图。用延时快门减小按下快门时的振动。'],
+ ['山谷里柔白的溪流','一匹白绸。','石头留在原地，水流过好几秒。','让岩石成为画面里静止的部分，试拍几种不同的曝光时间。'],
+ ['俯拍斑马线上模糊的行人','借过一秒。','白线没有动，脚步只剩影子。','在高处固定相机，等人走进画面。换一个曝光时长，看看还能留下多少轮廓。'],
+ ['山丘上独立的树和流动的云层','树等云过。','风从天空经过，山坡很安静。','让天空占去大半画面，选一棵轮廓清楚的树作参照。']
+ ];
+ const two=n=>String(n).padStart(2,'0');
+ const frames=Array.from({length:20},(_,id)=>{
+  const m=Math.floor(id/5),k=id%5,v=views[m];
+  const img=k?new Image():stills[m];
+  let full=src('still-'+m),alt=img.alt,title=v[3],poem=v[4],tip=v[5],author,url,position;
+  if(k){
+   if(!m){
+    let path;[path,alt,title,poem,author,url,position]=street[k-1];full='../'+path;
+    tip=['把影子也放进构图，等动作最清楚的那一刻。','靠近树梢仰拍，让摩天轮从枝叶间升上来。','先找一块醒目的颜色，再等街上的光落上去。','让镜头靠近舷窗，减少机舱的倒影。'][k-1]
+   }else{
+    full=src('roll-'+id);[alt,title,poem,tip]=additions[(m-1)*4+k-1]
+   }
+   img.alt=alt;img.style.objectPosition=position||'center';img.setAttribute('aria-hidden','true');
+  }
+  return {m,k,id,img,full,preview:!k&&(small.matches||economical)?src('scene-'+m):full,mini:src(k?'mini-'+id:'thumb-'+m),alt,title,poem,tip,author,url,description:[v[0],v[1],v[2],title]}
+ });
+ const position=[0,0,0,0],currentFrame=()=>frames[mode*5+position[mode]];
+ const mini=Array.from({length:5},(_,i)=>{
+   const b=document.createElement('button');b.append(new Image());$('.take').append(b);
+   b.onclick=()=>selectFrame(mode*5+i);return b
+ });
  function updateLightbox(){
-   big.src=src('still-'+mode);big.alt=stills[mode].alt;describe($('.info'),views[mode]);$('.tip').textContent=views[mode][5];
+   const f=currentFrame();big.src=f.full;big.alt=f.alt;describe($('.info'),f.description);$('.tip').textContent=f.tip;
+   $('.lightTools span').textContent=two(f.id+1)+' / 20';
+   const c=$('.credit');c.hidden=!f.author;
+   if(f.author){c.href=f.url;c.textContent='摄影 · '+f.author+' ↗'}
  }
  function scene(img,id,low=false){
    const file=src((small.matches||economical?'scene-':'still-')+id);
    if(img.getAttribute('src')===file)return;
    img.decoding='async';img.fetchPriority=low?'low':'auto';img.src=file
  }
- let photoReady=false;
+ let photoReady=false,shown=null,exiting=null,cleanup;
  function showPhoto(){
    if(!photoReady)return;
-   const i=mode,img=stills[i];scene(img,i);
+   const f=currentFrame(),img=f.img;
+   mini.forEach((b,i)=>{
+     const option=frames[mode*5+i],thumb=b.firstChild;
+     b.setAttribute('aria-label','第 '+(i+1)+' 张，'+option.alt);press(b,f.k===i);
+     if(thumb.getAttribute('src')!==option.mini){thumb.alt='';thumb.src=option.mini}
+   });
    function swap(){
-     if(i!==mode)return;
-     stills.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',String(i!==j))});
-     describe(caption,views[i]);$('.poem').textContent=views[i][4];$('.plate span').textContent='0'+(i+1);
+     if(f!==currentFrame()||shown===f)return;
+     const old=shown?.img||stills[0];shown=f;
+     if(!img.isConnected)$('.stills').append(img);
+     if(exiting&&exiting!==img)exiting.remove();
+     clearTimeout(cleanup);exiting=old;
+     if(old!==img){
+       old.classList.remove('on');old.setAttribute('aria-hidden','true');
+       cleanup=setTimeout(()=>{if(!old.classList.contains('on'))old.remove()},410);
+     }
+     img.classList.add('on');img.setAttribute('aria-hidden','false');
+     describe(caption,f.description);$('.poem').textContent=f.poem;$('.plate span').textContent=two(f.id+1);
      if(storyVisible&&!reduced.matches&&caption.animate){
        caption.getAnimations().forEach(a=>a.cancel());
-       caption.animate([{opacity:.18,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:315,easing:'ease-out'});
+       caption.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:250,easing:'ease-out'});
+       if(old!==img)img.animate([{opacity:.38},{opacity:1}],{duration:260})
      }
    }
-   if(img.complete&&img.naturalWidth)swap();else img.onload=swap;
+   if(img.getAttribute('src')!==f.preview){img.decoding='async';img.src=f.preview}
+   if(img.complete&&img.naturalWidth)swap();else img.onload=swap
  }
+ function selectFrame(id){
+   const f=frames[mod(id,20)];position[f.m]=f.k;
+   if(f.m!==mode)choose(f.m);else{showPhoto();if(lightbox.open)updateLightbox()}
+ }
+ const advance=d=>selectFrame(currentFrame().id+d);
  function warmStory(){
    if(photoReady)return;
-   photoReady=true;all('.strip img').forEach(load);showPhoto()
+   photoReady=true;showPhoto()
  }
  near($('.story'),warmStory,'12px');
  all('a[href="#experience"]').forEach(a=>{a.onpointerenter=a.onfocus=a.onclick=warmStory});
@@ -227,7 +287,7 @@
  near($('#compare'),()=>all('.pair img').forEach(load));
  function display(n){
    mode=mod(n);const v=views[mode];
-   select(modes,mode);select(thumbs,mode);marks.forEach((s,j)=>s.classList.toggle('chosen',j===mode));
+   select(modes,mode);marks.forEach((s,j)=>s.classList.toggle('chosen',j===mode));
    $('.hub em').textContent='0'+(mode+1);$('.hub b').textContent=v[0];
    dial.setAttribute('aria-valuenow',mode+1);dial.setAttribute('aria-valuetext',v[0]);
    $('.readout i').className='symbol '+v[1];$('.readout span').textContent=v[0];
@@ -241,7 +301,7 @@
    animate('drum',spin,destination,Math.abs(spin-destination)<.7?185:385,moveTo)
  }
  const next=d=>choose(destination+d,'photo',true);
- [modes,thumbs].forEach(list=>list.forEach((b,j)=>b.onclick=()=>choose(j)));
+ modes.forEach((b,j)=>b.onclick=()=>choose(j));
  keys(dial,next);
  dial.addEventListener('keydown',e=>{
    if(!['Home','End',' ','Enter'].includes(e.key))return;
@@ -249,25 +309,34 @@
  });
  function follow(n){moveTo(n);if(mod(Math.round(n))!==mode)display(Math.round(n))}
  const snap=()=>choose(Math.round(spin),'photo',true);
- let startSpin,radius,previous,circle;
+ let startSpin,radius,previous,circle,lockAxis,atSide;
  const theta=e=>Math.atan2(e.clientY-radius.y,e.clientX-radius.x)/Math.PI;
  gesture(dial,{
    start(e){
      stop('drum');startSpin=spin;
      const r=dial.getBoundingClientRect();radius={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width};
-     previous=theta(e);circle=Math.hypot(e.clientX-radius.x,e.clientY-radius.y)>r.width*.28;
+     previous=theta(e);lockAxis=false;atSide=Math.abs(e.clientY-radius.y)<r.width*.24;circle=Math.hypot(e.clientX-radius.x,e.clientY-radius.y)>r.width*.28;
    },
    move(dx,dy,e){
-     if(!circle)follow(startSpin+dx/radius.w*2.5);
+     if(!lockAxis){
+       if(atSide&&Math.abs(dx)>Math.abs(dy)*1.25)circle=false;
+       lockAxis=true
+     }
+     if(!circle)follow(startSpin-dx/radius.w*2.65);
      else{
        const a=theta(e);if(Math.hypot(e.clientX-radius.x,e.clientY-radius.y)>radius.w*.16)follow(spin-(mod(a-previous+1,2)-1)*2);
        previous=a;
      }
-   },end:snap,cancel:snap,tap:()=>next(1)
+   },end:snap,cancel:snap,tap:()=>{
+     if(!circle){next(1);return}
+     const n=spin+2*previous+1;
+     choose(Math.round(n))
+   }
  });
  function enlarge(){updateLightbox();lightbox.showModal()}
- $('.zoom').onclick=enlarge;swipe($('.story'),next,enlarge);swipe(big,next);keys(lightbox,next);
- all('.lightTools button').forEach((b,j)=>b.onclick=()=>next(j?1:-1));
+ $('.zoom').onclick=enlarge;swipe($('.story'),advance,enlarge);swipe(big,advance);keys(lightbox,advance);
+ lightbox.onclose=()=>{if(cinema.open){const f=currentFrame();if(subset.includes(f))wind(f.id);else filterAt(0,f.id)}};
+ all('.lightTools button').forEach((b,j)=>b.onclick=()=>advance(j?1:-1));
  function prepareButton(el,kind){
    const oblique=!!el.closest('.three');
    const warm=()=>preload(oblique?(kind==='gate'?['cap','eye']:['drive','eye']):(kind==='gate'?['slide','iris']:['stamp','iris']));
@@ -304,19 +373,19 @@
    });
    keys(el,step);
  });
- const finder=$('#finder'),finderSlider=$('.finderLine input'),targets=all('.target');
- const petal=$('.petal'),bead=$('.bead'),hint=$('.viewer .hint');
+ const finder=$('#finder'),targets=all('.target');
+ const petal=$('.petal'),bead=$('.bead'),hint=$('.lensControls>.hint');
  function simulate(a){
    if(!finder.open)return;
-   finderSlider.value=a;
+
    const distance=Math.min(Math.abs(a-16),Math.abs(a-56));
    const focused=distance<=4?(a<36?0:1):-1;
    const intensity=x=>Math.exp(-Math.pow((a-x)/15,2));
    petal.style.opacity=intensity(16);bead.style.opacity=intensity(56);
    if(simulate.last!==focused){
      simulate.last=focused;select(targets,focused);
-     hint.textContent=focused<0?'拖动滑块，或点按画面中的对焦框':focused===0?'花瓣合焦':'水珠合焦';
-     finderSlider.setAttribute('aria-valuetext',focused<0?'微调中':hint.textContent)
+     hint.textContent=focused<0?'拨动调焦环，或轻点画面中的对焦框':focused===0?'花瓣合焦':'水珠合焦';
+     select(all('.aim button'),focused)
    }
  }
  const edge=$('.edge'),slider=$('#focusInput'),moves=$('.moves'),ticks=$('.ticks'),scale=all('.scale button');
@@ -329,7 +398,7 @@
    focusAt.last=a;slider.value=a;angleLabel.textContent=a+'°';distance.textContent=mm;
    slider.setAttribute('aria-valuetext',a+' 度，前移 '+mm+' 毫米');
    moves.style.transform='translateY('+((36-a)/36*100/32)+'%)';
-   if(!finder.open)travel(Math.round(a/3));simulate(a);
+   travel(Math.round(a/3));simulate(a);
    scale.forEach((b,j)=>b.classList.toggle('current',j*36===a));
  }
  slider.oninput=()=>{stop('focus');focusAt(+slider.value)};
@@ -337,15 +406,17 @@
  let startFocus,span;
  gesture(edge,{
    start(){sheet('travel');stop('focus');startFocus=+slider.value;span=edge.clientWidth},
-   move(dx){focusAt(startFocus-dx/span*128)}
+   move(dx){focusAt(startFocus+dx/span*128)}
  });
  focusAt(36);
+ const dock=$('.focusDock'),fine=$('.fine'),home=$('#focus');
  $('.previewFocus').onclick=()=>{
-   stop('focus');all('.negative img').forEach(load);finder.showModal();simulate(+slider.value)
+   stop('focus');sheet('travel');all('.negative img,.edge img').forEach(load);
+   home.style.minHeight=home.offsetHeight+'px';
+   dock.append(edge,fine);finder.showModal();simulate(+slider.value);
  };
- finder.onclose=()=>{stop('focus');travel(Math.round(+slider.value/3))};
- finderSlider.oninput=()=>{stop('focus');focusAt(+finderSlider.value)};
- [targets,all('.finderLine button')].forEach(list=>list.forEach((el,j)=>{
+ finder.onclose=()=>{stop('focus');home.append(edge,fine);home.style.minHeight='';measure()};
+ [targets,all('.aim button')].forEach(list=>list.forEach((el,j)=>{
    el.onclick=()=>animate('focus',+slider.value,j?56:16,400,focusAt)
  }));
  let from,spanFinder;
@@ -426,7 +497,195 @@
    const first=$('img',shots[0]);
    if(first.complete)start();else first.onload=first.onerror=start;
  };
- all('dialog').forEach(d=>{
+ // A native, scrollable strip. Only the expanded projector loads the other thumbnails.
+ const cinema=$('#cinema'),stock=$('.stock'),projector=$('.projector'),filters=all('.filters button');
+ const playReel=$('.rollPlay'),gridSwitch=$('.gridSwitch'),counter=$('.deckfoot output');
+ let subset=frames,grid=false,auto=0,activeId=0;
+ const stockButtons=frames.map(f=>{
+   const b=document.createElement('button'),img=new Image(),label=document.createElement('span');
+   b.dataset.number=two(f.id+1);b.setAttribute('aria-label',two(f.id+1)+' '+f.alt);
+   label.textContent='R2 PRO　/　'+views[f.m][0];img.alt='';img.decoding='async';
+   b.append(img,label);stock.append(b);
+   b.onclick=()=>{if(skipClick)return;highlight(f.id);setAuto(false);selectFrame(f.id);enlarge()};
+   b.onfocus=()=>{if(cinema.open){highlight(f.id);setAuto(false)}};
+   return b
+ });
+ // Resolve only the frames approaching the projector, never the whole roll on entry.
+ const refine=!economical&&'IntersectionObserver' in window?new IntersectionObserver(entries=>{
+   for(const e of entries){
+     if(!e.isIntersecting||!cinema.open||grid)continue;
+     const i=stockButtons.indexOf(e.target),f=frames[i],img=e.target.firstChild;
+     img.fetchPriority='low';img.src=f.k?f.full:src('scene-'+f.m);refine.unobserve(e.target)
+   }
+ },{root:projector,rootMargin:'0px 65px'}):null;
+ if(refine)stockButtons.forEach(b=>refine.observe(b));
+ function highlight(id){
+   activeId=id;select(stockButtons,id);counter.textContent=two(subset.indexOf(frames[id])+1)+' / '+two(subset.length)
+ }
+ function wind(id,smooth=true){
+   userPan=false;const b=stockButtons[id];
+   highlight(id);
+   const behavior=smooth&&!reduced.matches?'smooth':'instant';
+   if(grid)projector.scrollTo({top:b.offsetTop-projector.clientHeight/2+b.offsetHeight/2,behavior});
+   else projector.scrollTo({left:b.offsetLeft-projector.clientWidth/2+b.offsetWidth/2,behavior})
+ }
+ function filterAt(index,id){
+   select(filters,index);subset=frames.filter(f=>!index||f.m===index-1);
+   frames.forEach(f=>{stockButtons[f.id].hidden=!subset.includes(f)});
+   wind(subset.includes(frames[id])?id:subset[0].id,false)
+ }
+ function reelStep(d){
+   wind(subset[mod(subset.indexOf(frames[activeId])+d,subset.length)].id)
+ }
+ function setAuto(on){
+   clearInterval(auto);auto=on?setInterval(()=>reelStep(1),2300):0;
+   $('use',playReel).setAttribute('href',on?'#pause':'#play');playReel.setAttribute('aria-label',on?'暂停胶片':'播放胶片')
+ }
+ function layoutReel(on){
+   grid=on;press(gridSwitch,on);cinema.classList.toggle('grid',on);
+   gridSwitch.setAttribute('aria-label',on?'横向浏览':'浏览整卷');
+   playReel.hidden=on;setAuto(false);wind(activeId,false);
+   if(!on&&refine)stockButtons.forEach((b,i)=>{if(b.firstChild.getAttribute('src')===frames[i].mini)refine.observe(b)})
+ }
+ $('.pull').onclick=()=>{
+   stockButtons.forEach((b,i)=>{if(!b.firstChild.src)b.firstChild.src=frames[i].mini});
+   cinema.showModal();grid=false;cinema.classList.remove('grid');playReel.hidden=false;
+   filterAt(0,currentFrame().id);layoutReel(false);
+   if(!reduced.matches&&!economical)setAuto(true)
+ };
+ gridSwitch.onclick=()=>layoutReel(!grid);
+ playReel.onclick=()=>setAuto(!auto);
+ filters.forEach((b,i)=>b.onclick=()=>{setAuto(false);filterAt(i,activeId)});
+ all('.deckfoot button').forEach((b,i)=>b.onclick=()=>{setAuto(false);reelStep(i?1:-1)});
+ keys(cinema,d=>{setAuto(false);reelStep(d);stockButtons[activeId].focus({preventScroll:true})});
+ projector.addEventListener('wheel',e=>{
+   userPan=true;setAuto(false);if(!grid&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.ctrlKey){e.preventDefault();projector.scrollLeft+=e.deltaY*(e.deltaMode===1?20:1)}
+ },{passive:false});
+ let drag,skipClick=false,settled,userPan=false;
+ projector.onpointerdown=e=>{
+   if(!e.isPrimary)return;userPan=true;skipClick=false;setAuto(false);
+   if(e.pointerType==='mouse'&&!grid&&e.button===0)drag={x:e.clientX,left:projector.scrollLeft}
+ };
+ projector.onpointermove=e=>{
+   if(!drag||!e.buttons)return;
+   if(!skipClick&&Math.abs(e.clientX-drag.x)>5){
+     skipClick=true;projector.setPointerCapture(e.pointerId);
+   }
+   if(skipClick)projector.scrollLeft=drag.left+drag.x-e.clientX
+ };
+ projector.onpointerup=projector.onlostpointercapture=projector.onpointercancel=()=>{drag=null;setTimeout(()=>skipClick=false,0)};
+ projector.onscroll=()=>{
+   clearTimeout(settled);settled=setTimeout(()=>{
+     if(!userPan||grid||!cinema.open||auto||drag)return;
+     if(projector.scrollLeft<2){highlight(subset[0].id);return}
+     if(projector.scrollLeft+projector.clientWidth>=projector.scrollWidth-2){highlight(subset[subset.length-1].id);return}
+     const mid=projector.scrollLeft+projector.clientWidth/2;
+     const diff=f=>{const b=stockButtons[f.id];return Math.abs(b.offsetLeft+b.offsetWidth/2-mid)};
+     highlight(subset.reduce((a,b)=>diff(a)<diff(b)?a:b).id)
+   },120)
+ };
+ cinema.onclose=()=>{setAuto(false);clearTimeout(settled);drag=null};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)setAuto(false)});
+ // A deep link identifies a preference, never a purchase or compatibility claim.
+ const buy=$('#buy'),receipt=$('#receipt'),colors=all('.swatches button'),mounts=all('.mounts button');
+ const finishes=['graphite','sand','pine'],bodies=['NikonZ','FujiX','SonyE','CanonRF','MFT'];
+ const posesBuy=all('.poses button'),qty=all('.qty button'),caseBox=$('.displayCase');
+ const storageKey='reroll.pro.list.1',status=$('[role="status"]',receipt);
+ let color=0,mount=0,count=1,view=0,returnTo='',fromPage=false,pendingImage;
+ let saved=[],stored=true;
+ try{
+   const data=JSON.parse(localStorage.getItem(storageKey)||'[]');
+   if(Array.isArray(data))saved=data.filter(r=>r&&Number.isInteger(r.c)&&r.c>=0&&r.c<3&&Number.isInteger(r.m)&&r.m>=0&&r.m<5&&Number.isInteger(r.q)&&r.q>0&&r.q<=99).slice(0,15)
+ }catch{stored=false}
+ function persist(){
+   try{localStorage.setItem(storageKey,JSON.stringify(saved));stored=true}catch{stored=false}
+   $('.bag i').hidden=!saved.length
+ }
+ $('.bag i').hidden=!saved.length;
+ function showCase(n){
+   view=mod(n,3);select(posesBuy,view);
+   const file=src(color?finishes[color]+view:[small.matches?'pro-sm':'pro','face','curve'][view]);
+   if(pendingImage?.getAttribute('src')===file)return;
+   const img=pendingImage=new Image();img.decoding='async';
+   img.alt=colors[color].textContent+' R2 Pro · '+posesBuy[view].textContent;
+   img.onload=()=>{
+     if(pendingImage!==img)return;
+     caseBox.replaceChildren(img);
+     if(!reduced.matches)img.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220})
+   };
+   img.onerror=()=>{if(pendingImage===img){pendingImage=null;caseBox.textContent='预览加载失败，点选角度重试'}};
+   img.src=file
+ }
+ function describeConfig(c,m,q){return colors[c].textContent+' · '+mounts[m].textContent+'　× '+q}
+ function config(){
+   select(colors,color);select(mounts,mount);showCase(view);
+   $('.qty output').textContent=count;qty[0].disabled=count<=1;qty[1].disabled=count>=99;
+   $('#compat').textContent=mount===0?'原型以尼康 Z 为设计基准，机身兼容性待验证。':mounts[mount].textContent+' 仅记录适配意向，尚未确认兼容。';
+   $('.summary').textContent=describeConfig(color,mount,count);
+   const path='#buy/'+finishes[color]+'/'+bodies[mount]+'/'+count;
+   if(location.hash!==path)history.replaceState(history.state,'',path)
+ }
+ function route(){
+   const [base,c,m,q]=location.hash.split('/');
+   if(base!=='#buy'){
+     if(receipt.open)receipt.close();if(buy.open)buy.close();
+     fromPage=false;returnTo=location.hash;return
+   }
+   if(!buy.open){
+     buy.showModal();buy.scrollTop=0;
+     $('.exitBuy').focus({preventScroll:true});view=0
+   }
+   color=Math.max(0,finishes.indexOf(c));mount=Math.max(0,bodies.indexOf(m));
+   count=clamp(parseInt(q,10)||1,1,99);config()
+ }
+ function leave(){
+   if(fromPage){history.back();return}
+   history.replaceState(null,'',returnTo||'#top');route()
+ }
+ all('a[href="#buy"]').forEach(a=>a.onclick=e=>{
+   if(e.metaKey||e.shiftKey||e.ctrlKey||e.altKey)return;
+   e.preventDefault();returnTo=location.hash;fromPage=true;history.pushState(null,'','#buy');
+   buy.showModal();buy.scrollTop=0;$('.exitBuy').focus({preventScroll:true});config()
+ });
+ window.addEventListener('hashchange',route);
+ buy.oncancel=e=>{e.preventDefault();leave()};
+ $('.exitBuy').onclick=$('.quit',buy).onclick=leave;
+ posesBuy.forEach((b,i)=>b.onclick=()=>showCase(i));
+ swipe(caseBox,d=>showCase(view+d),()=>showCase(view+1));
+ keys($('.poses'),d=>{showCase(view+d);posesBuy[view].focus()});
+ colors.forEach((b,i)=>b.onclick=()=>{color=i;config()});
+ mounts.forEach((b,i)=>b.onclick=()=>{mount=i;config()});
+ qty.forEach((b,i)=>b.onclick=()=>{count=clamp(count+(i?1:-1),1,99);config()});
+ $('.help').onclick=e=>{const p=$('#how');p.hidden=!p.hidden;e.currentTarget.setAttribute('aria-expanded',String(!p.hidden))};
+ function showList(message=''){
+   const rows=$('.saved');rows.replaceChildren();$('.copyList').hidden=!saved.length;
+   if(!saved.length)rows.textContent='还没有保存的搭配。';
+   saved.forEach(({c,m,q},i)=>{
+     const row=document.createElement('div'),edit=document.createElement('button'),remove=document.createElement('button');
+     edit.textContent=describeConfig(c,m,q);edit.setAttribute('aria-label','编辑 '+edit.textContent);
+     edit.onclick=()=>{color=c;mount=m;count=q;config();receipt.close();colors[c].focus()};
+     remove.textContent='移除';remove.setAttribute('aria-label','移除 '+edit.textContent);
+     remove.onclick=()=>{saved.splice(i,1);persist();showList('已移除');$('.quit',receipt).focus()};
+     row.append(edit,remove);rows.append(row)
+   });
+   status.textContent=stored?message:'本机存储不可用，清单仅在本次浏览期间有效。';
+   if(!receipt.open)receipt.showModal()
+ }
+ $('.save').onclick=()=>{
+   const i=saved.findIndex(r=>r.c===color&&r.m===mount);
+   if(i!==-1)saved.splice(i,1);saved.unshift({c:color,m:mount,q:count});
+   persist();showList(i===-1?'已保存至本机。':'已更新这款搭配的数量。')
+ };
+ $('.bag').onclick=()=>showList();
+ $('.editList').onclick=()=>receipt.close();
+ $('.copyList').onclick=async()=>{
+   const text=['RE:ROLL R2 Pro · 选配意向',...saved.map(r=>describeConfig(r.c,r.m,r.q)),'原型预览，卡口兼容性待确认。'].join('\n');
+   try{await navigator.clipboard.writeText(text);status.textContent='已复制到剪贴板。'}
+   catch{const box=document.createElement('textarea');box.readOnly=true;box.value=text;box.setAttribute('aria-label','可复制的清单');status.replaceChildren(box);box.select()}
+ };
+ route();
+
+ all('dialog:not(#buy)').forEach(d=>{
    $('.quit',d).onclick=()=>d.close();
    d.addEventListener('click',e=>{if(e.target===d)d.close()});
  });
