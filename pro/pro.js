@@ -528,7 +528,7 @@
    img.dataset.frame=f.id;img.alt='';b.append(img,label);
    if(!grid){const holes=document.createElement('i');holes.setAttribute('aria-hidden','true');b.append(holes)}
    if(echo){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
-   if(sharper){sharper.observe(img)}else{img.loading='lazy';img.src=f.mini}
+   if(sharper){if(reelReady)sharper.observe(img)}else{img.loading='lazy';img.src=f.mini}
    b.onclick=()=>{if(blocked)return;selectFrame(f.id);enlarge();runFilm()};
    b.onfocus=()=>{
      if(!hold&&!grid&&!echo&&b.matches(':focus-visible')&&transport){
