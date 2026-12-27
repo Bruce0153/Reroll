@@ -145,6 +145,7 @@
  const dial=$('.dial'),drum=$('.drum'),marks=all('.drum span'),modes=all('.modes button');
  const stills=all('.stills img[data-scene]'),caption=$('.caption'),lightbox=$('#lightbox'),big=$('.frame img');
  const picker=$('.picker'),gateButtons=all('.picker button'),handles=all('.toggle');
+ let linked=false;
  let pose=0,wanted=0,gate=1,opened=true,mode=0,spin=0,destination=0,heroVisible=true,coverVisible=false,storyVisible=false;
  const preload=names=>names.forEach(sheet);
  function render(){
@@ -156,8 +157,9 @@
    }
    for(let i=0;i<2;i++){
      if(i===0?(!heroVisible||pose!==1):!coverVisible)continue;
-     const p=faces[i];p.lens(step<8?16+step:Math.round(slot*4)%16);
-     p.mark(Math.round(slot*4)%16);p.gate(step);
+     const index=i&&!linked?1:slot;
+     const p=faces[i];p.lens(step<8?16+step:Math.round(index*4)%16);
+     p.mark(Math.round(index*4)%16);p.gate(step);
    }
    if(storyVisible)drum.style.transform='rotate('+(-spin*90)+'deg)';
  }
@@ -273,19 +275,17 @@
  near($('.story'),warmStory,'12px');
  all('a[href="#experience"]').forEach(a=>{a.onpointerenter=a.onfocus=a.onclick=warmStory});
  near($('.story'),()=>{if(!economical)stills.forEach((img,j)=>{if(j!==mode)scene(img,j,true)})},'0px');
- near($('#cover'),()=>load($('.portrait img')));
- near($('#focus'),()=>all('.edge img').forEach(load));
-
  function display(n){
    mode=mod(n);const v=views[mode];
    select(modes,mode);marks.forEach((s,j)=>s.classList.toggle('chosen',j===mode));
    $('.hub em').textContent='0'+(mode+1);$('.hub b').textContent=v[0];
    dial.setAttribute('aria-valuenow',mode+1);dial.setAttribute('aria-valuetext',v[0]);
-   $('.readout i').className='symbol '+v[1];$('.readout span').textContent=v[0];
+   setScene(mode);
    syncFilm();showPhoto();if(lightbox.open)updateLightbox();
  }
  function moveTo(n){spin=n;render()}
  function choose(n,origin='photo',exact=false){
+   if(!linked){linked=true;setScene(mod(n))}
    destination=exact?n:n+4*Math.round((spin-n)/4);
    if(mod(n)!==mode)display(n);
    if(origin==='hero')notify(views[mode][0]+'  ·  '+(opened?views[mode][2]:'已合上'));
@@ -298,7 +298,7 @@
    if(!['Home','End',' ','Enter'].includes(e.key))return;
    e.preventDefault();if(e.key==='Home')choose(0);else if(e.key==='End')choose(3);else next(1)
  });
- function follow(n){moveTo(n);if(mod(Math.round(n))!==mode)display(Math.round(n))}
+ function follow(n){if(!linked){linked=true;setScene(mode)}moveTo(n);if(mod(Math.round(n))!==mode)display(Math.round(n))}
  const snap=()=>choose(Math.round(spin),'photo',true);
  let startSpin,radius,previous,circle,lockAxis,atSide;
  const theta=e=>Math.atan2(e.clientY-radius.y,e.clientX-radius.x)/Math.PI;
@@ -336,11 +336,11 @@
    });
    el.addEventListener('focus',warm);return warm;
  }
- function moveGate(n){gate=clamp(n,0,1);render()}
+ function moveGate(n){gate=clamp(n,0,1);shade();render()}
  function setGate(open,fromHero=false){
    opened=open;
    select(gateButtons,open?0:1);handles.forEach(b=>press(b,open));picker.classList.toggle('shut',!open);
-   const text=open?'已打开':'已合上';$('.readout span:last-child').textContent=text;
+   const text=open?'已打开':'已合上';gateStatus();
    if(fromHero)notify(text+'  ·  '+views[mode][0]);
    animate('gate',gate,+open,330,moveGate)
  }
@@ -355,70 +355,179 @@
  });
  all('.wheel').forEach(el=>{
    const origin=el.closest('.product')?'hero':'cover',warm=prepareButton(el,'wheel');
-   const step=d=>choose(destination+d,origin,true);let start,width;
+   const step=d=>{if(origin==='cover')linkBench();choose(destination+d,origin,true)};let start,width;
    gesture(el,{
-     start(){warm();stop('drum');start=spin;width=el.parentElement.clientWidth},
+     start(){warm();stop('drum');if(origin==='cover')linkBench();start=spin;width=el.parentElement.clientWidth},
      move(dx){follow(start+dx*6/width)},
      end(){choose(Math.round(spin),origin,true)},cancel:snap,tap:()=>step(1)
    });
    keys(el,step);
  });
- const finder=$('#finder'),targets=all('.target');
- const petal=$('.petal'),bead=$('.bead'),hint=$('.lensControls>.hint');
- function simulate(a){
-   if(!finder.open)return;
-
-   const distance=Math.min(Math.abs(a-16),Math.abs(a-56));
-   const focused=distance<=4?(a<36?0:1):-1;
-   const intensity=x=>Math.exp(-Math.pow((a-x)/15,2));
-   petal.style.opacity=intensity(16);bead.style.opacity=intensity(56);
-   if(simulate.last!==focused){
-     simulate.last=focused;select(targets,focused);
-     hint.textContent=focused<0?'拨动调焦环，或轻点画面中的对焦框':focused===0?'花瓣合焦':'水珠合焦';
-     select(all('.aim button'),focused)
-   }
- }
- const edge=$('.edge'),slider=$('#focusInput'),moves=$('.moves'),ticks=$('.ticks'),scale=all('.scale button');
+ // The same optical controls are used in the inline finder and the large view.
+ const finder=$('#finder'),photo=$('.finderPhoto'),negative=$('.negative'),blade=$('.blade');
+ const targets=all('.target'),points=all('.aim button'),aim=$('.aim'),benchStatus=$('.benchStatus');
+ const fine=$('.fine'),edge=$('.edge'),slider=$('#focusInput'),moves=$('.moves'),ticks=$('.ticks'),scale=all('.scale button');
+ const lensBody=$('.portrait'),knurl=$('.knurl'),needle=$('.witness'),sceneKey=$('.sceneSelect');
+ const layers=all('.negative img'),hud=$('.filmHUD b'),dock=$('.focusDock');
  const travel=patch(moves,'travel',1,860,70,0,236,960,78,12,960,384);
  const angleLabel=$('.digits output'),distance=$('.digits strong');
+ const stops=[
+   [['海面',63,36,49,21],['骑车人',48,55,26,35],'穿过树荫，骑向海边'],
+   [['花瓣',34,40,32,27],['水珠',57.3,48.9,26,22],'橙色花瓣与水珠'],
+   [['路灯',57.3,31,42,23],['栈桥',45,58,46,31],'海边栈桥与夜灯'],
+   [null,null,'长曝光下的海与礁石']
+ ];
+ let sceneId=-1,ready=false,loadId=0;
+ const pin=()=>sceneId===3;
+ const label=()=>views[sceneId][0]+'挡，'+(opened?hud.textContent:'已合盖');
  for(let j=0;j<73;j++)ticks.append(document.createElement('i'));
+ const arc=$('.arc svg'),ns='http://www.w3.org/2000/svg';
+ for(let k=-36;k<=36;k++){
+   const el=document.createElementNS(ns,'path');
+   el.setAttribute('d','M250 2v'+(k%9===0?14:k%3===0?8:4));
+   el.setAttribute('transform','rotate('+(k*2.2)+' 250 250)');
+   el.setAttribute('stroke',k%9===0?'#f4f4f4':'#828286');
+   el.setAttribute('stroke-width',k%9===0?'1.6':'1.1');
+   arc.append(el);
+ }
+ function loadScene(){
+   if(!ready)return;
+   const ticket=++loadId, image=new Image(), file=src((small.matches||economical?'scene-':'still-')+sceneId);
+   image.decoding='async';
+   image.onload=()=>{
+     if(ticket!==loadId)return;
+     for(const el of layers)el.src=file;
+     layers[0].alt=stops[sceneId][2];negative.classList.remove('pending')
+   };
+   image.onerror=()=>{if(ticket===loadId)hud.textContent='画面载入失败'};
+   image.src=file
+ }
+ function setScene(n){
+   if(sceneId===n)return;
+   sceneId=n;
+   const fixed=pin(),v=views[n];
+   sceneKey.querySelector('b').textContent=v[0];
+   sceneKey.querySelector('i').className='symbol '+v[1];
+   sceneKey.setAttribute('aria-label',v[0]+'，点击切换至'+views[mod(n+1)][0]);
+   photo.dataset.film=n;
+   negative.classList.add('pending');
+   targets.forEach((el,j)=>{
+     el.hidden=fixed;
+     if(fixed)return;
+     const [name,x,y,w,h]=stops[n][j];
+     el.style.left=x+'%';el.style.top=y+'%';el.setAttribute('aria-label','对焦到'+name);
+     points[j].textContent=name;
+     const mask='radial-gradient(ellipse '+w+'% '+h+'% at '+x+'% '+y+'%, black 39%, transparent 94%)';
+     layers[j+1].style.maskImage=mask;layers[j+1].style.webkitMaskImage=mask
+   });
+   aim.hidden=fixed;fine.classList.toggle('fixed',fixed);
+   slider.disabled=fixed;scale.forEach(b=>b.disabled=fixed);
+   $('.filmHUD span').textContent=fixed?'PH':'MF';
+   $('.fine .hint').textContent=fixed?'针孔无需调焦。轻点取景框左上角切换挡位。':'左右拖动镜头外圈，或轻点画中的对焦框。';
+   lensBody.classList.toggle('fixed',fixed);
+   if(fixed)stop('focus');
+   loadScene();simulate(+slider.value);gateStatus()
+ }
+ function shade(){
+   const shift=gate*101;
+   blade.style.transform='translate3d('+(-Math.max(0,shift))+'%,0,0)';
+ }
+ function gateStatus(){
+   photo.classList.toggle('closed',!opened);
+   $('.filmHUD').setAttribute('aria-hidden',String(!opened));
+   $('.reopen').hidden=opened;negative.inert=!opened;
+   $('.previewFocus').disabled=!opened;
+   benchStatus.textContent=label()
+ }
+ function simulate(a){
+   const fixed=pin(),selected=fixed?-1:Math.abs(a-16)<=4?0:Math.abs(a-56)<=4?1:-1;
+   const intensity=x=>Math.exp(-Math.pow((a-x)/15,2));
+   layers[1].style.opacity=fixed?0:intensity(16);layers[2].style.opacity=fixed?0:intensity(56);
+   const key=sceneId+'/'+selected;
+   if(simulate.last===key)return;
+   simulate.last=key;select(targets,selected);select(points,selected);
+   hud.textContent=fixed?'针孔 · 无需调焦':selected<0?'调焦中':stops[sceneId][selected][0]+'合焦';
+   $('.lensControls>.hint').textContent=fixed?'针孔无需调焦。':selected<0?'左右拖动调焦环，或轻点对焦框。':hud.textContent;
+   if(opened)benchStatus.textContent=label()
+ }
  function focusAt(value){
    const a=Math.round(clamp(value,0,72)),mm=(a/36).toFixed(2);
    if(a===focusAt.last)return;
    focusAt.last=a;slider.value=a;angleLabel.textContent=a+'°';distance.textContent=mm;
    slider.setAttribute('aria-valuetext',a+' 度，前移 '+mm+' 毫米');
-   moves.style.transform='translateY('+((36-a)/36*100/32)+'%)';
-   travel(Math.round(a/3));simulate(a);
+   knurl.style.transform='rotate('+(a-36)+'deg)';
+   needle.style.transform='rotate('+(a-36)+'deg)';
+   if(finder.open){
+     moves.style.transform='translateY('+((36-a)/36*100/32)+'%)';
+     travel(Math.round(a/3))
+   }
+   simulate(a);
    scale.forEach((b,j)=>b.classList.toggle('current',j*36===a));
  }
+ function seekFocus(v){
+   if(pin())return;
+   animate('focus',+slider.value,v,440,focusAt)
+ }
  slider.oninput=()=>{stop('focus');focusAt(+slider.value)};
- scale.forEach((b,i)=>b.onclick=()=>animate('focus',+slider.value,i*36,440,focusAt));
- let startFocus,span;
- gesture(edge,{
-   start(){sheet('travel');stop('focus');startFocus=+slider.value;span=edge.clientWidth},
-   move(dx){focusAt(startFocus+dx/span*128)}
- });
- focusAt(36);
- const dock=$('.focusDock'),fine=$('.fine'),home=$('#focus');
+ scale.forEach((b,i)=>b.onclick=()=>seekFocus(i*36));
+ [targets,points].forEach(list=>list.forEach((el,j)=>el.onclick=()=>seekFocus(j?56:16)));
+ function dragFocus(el){
+   let start,span,cx,cy,last,angle,rotary,side;
+   gesture(el,{
+     start(e){
+       stop('focus');start=+slider.value;
+       const r=el.getBoundingClientRect();span=r.width;
+       cx=r.left+span/2;cy=r.top+r.height/2;
+       rotary=el===lensBody&&Math.hypot(e.clientX-cx,e.clientY-cy)>span*.37;
+       side=Math.abs(e.clientY-cy)<span*.26;last=Math.atan2(e.clientY-cy,e.clientX-cx);angle=start
+     },
+     move(dx,dy,e){
+       if(pin()||(!opened&&el===photo))return;
+       if(side&&Math.abs(dx)>Math.abs(dy)*1.25)rotary=false;
+       side=false;
+       if(rotary){
+         const now=Math.atan2(e.clientY-cy,e.clientX-cx);
+         angle=clamp(angle+Math.atan2(Math.sin(now-last),Math.cos(now-last))*180/Math.PI,0,72);
+         last=now;focusAt(angle)
+       }else focusAt(start+dx/span*119)
+     }
+   })
+ }
+ [lensBody,edge,photo].forEach(dragFocus);
+ function linkBench(){
+   if(linked)return;
+   linked=true;destination=sceneId;
+   moveTo(sceneId);display(sceneId)
+ }
+ sceneKey.onclick=()=>{linkBench();choose(destination+1,'cover',true)};
+ $('.reopen').onclick=()=>setGate(true);
+ setScene(1);focusAt(56);shade();
+ near($('#cover'),()=>{
+   ready=true;
+   const faces=all('.portrait img');
+   faces.forEach(load);
+   const readyFace=img=>img.decode?img.decode().catch(()=>{}):new Promise(resolve=>{
+     if(img.complete)resolve();else img.onload=img.onerror=resolve
+   });
+   Promise.all(faces.map(readyFace)).then(()=>lensBody.classList.add('ready'));
+   loadScene()
+ },'400px');
+ const photoSlot=$('.photoSlot'),fineSlot=$('.fineSlot');
  $('.previewFocus').onclick=()=>{
-   stop('focus');sheet('travel');all('.negative img,.edge img').forEach(load);
-   home.style.minHeight=home.offsetHeight+'px';
-   dock.append(edge,fine);finder.showModal();simulate(+slider.value);
+   stop('focus');sheet('travel');all('.edge img').forEach(load);
+   for(const node of [photoSlot,fineSlot])node.style.height=node.offsetHeight+'px';
+   $('.viewer').prepend(photo);dock.append(fine);finder.showModal();
+   focusAt.last=-1;focusAt(+slider.value);
  };
- finder.onclose=()=>{stop('focus');home.append(edge,fine);home.style.minHeight='';measure()};
- [targets,all('.aim button')].forEach(list=>list.forEach((el,j)=>{
-   el.onclick=()=>animate('focus',+slider.value,j?56:16,400,focusAt)
- }));
- let from,spanFinder;
- gesture($('.finderPhoto'),{
-   start(){stop('focus');from=+slider.value;spanFinder=$('.finderPhoto').clientWidth},
-   move(dx){focusAt(from+dx/spanFinder*112)}
- });
- [edge,slider].forEach(el=>el.onpointerenter=()=>sheet('travel'));
+ finder.onclose=()=>{
+   stop('focus');photoSlot.append(photo);fineSlot.append(fine);
+   photoSlot.style.height=fineSlot.style.height='';measure();
+   $('.previewFocus').focus({preventScroll:true})
+ };
  // Load small interaction sheets when a control is in reach, after critical images.
  if(!economical){
    near($('.portrait'),()=>preload(['slide','stamp','iris']),'0px');
-   near(edge,()=>sheet('travel'),'0px');
+
    window.addEventListener('load',()=>{
      const warm=()=>{if(!document.hidden&&heroVisible&&pose===0&&!small.matches)preload(['drive','cap','eye'])};
      if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:2200});else setTimeout(warm,850);

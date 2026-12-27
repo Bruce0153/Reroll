@@ -22,7 +22,7 @@
 <meta name="wx:share-image" content="https://rerollr2.top/pro/wechat-cover.jpg">
 <link rel="preload" as="image" href="optics/pro-sm.webp" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="image" href="optics/pro.webp" media="(min-width:760.01px)" fetchpriority="high">
-<link rel="stylesheet" href="pro.css?v=17"><script src="pro.js?v=17" defer></script>
+<link rel="stylesheet" href="pro.css?v=18"><script src="pro.js?v=18" defer></script>
 </head>
 <body>
 <img hidden src="wechat-cover.jpg" width="600" height="600" loading="lazy" fetchpriority="low" alt="">
@@ -41,7 +41,7 @@
  <div class="bar">
   <a href="#top" class="brand" aria-label="重映 R2 Pro 返回顶部"><svg aria-hidden="true"><use href="#brand"/></svg><span>RE<span>:</span>ROLL</span></a>
   <nav id="sections" aria-label="产品导航">
-   <a href="#top" aria-current="location">概览</a><a href="#experience">四挡影像</a><a href="#cover">独立拨盖</a><a href="#focus">手动调焦</a><a href="#editions">款式与卡口</a><a href="#details">产品信息</a>
+   <a href="#top" aria-current="location">概览</a><a href="#experience">四挡影像</a><a href="#cover">拨盖与调焦</a><a href="#editions">款式与卡口</a><a href="#details">产品信息</a>
   </nav>
   <div class="tools">
    <a href="../" class="other" data-trio aria-label="探索 R2 Trio">R2 <em>Trio</em></a>
@@ -121,38 +121,57 @@
   <button aria-label="暂停胶片" class="rollPlay round"><svg aria-hidden="true"><use href="#pause"/></svg></button>
  </div>
 </section>
-<section id="cover" aria-label="独立拨盖">
- <div class="coverInner">
-  <div class="coverText">
-   <p class="kicker">独立拨盖</p><h2>再打开，<br>还是这一挡。</h2>
-   <p class="copy">轻拨橙色小钮，就能合上镜头。<br>选好的挡位，留到下次按快门。</p>
-   <div class="picker" role="group" aria-label="控制镜头拨盖">
-    <button aria-pressed="true"><i class="symbol street"></i>打开</button>
-    <button aria-pressed="false"><i class="symbol dot"></i>合上</button>
-   </div>
-   <p class="readout" role="status"><i class="symbol street"></i><span>街拍</span><b></b><span>已打开</span></p>
+<section id="cover" aria-label="独立拨盖与手动调焦">
+ <div id="focus" aria-hidden="true"></div>
+ <div class="bench">
+  <div class="benchTitle">
+   <p class="kicker">独立拨盖<i></i>手动调焦</p>
+   <h2>一拨开镜，一转合焦。</h2>
   </div>
-  <div class="portrait">
-   <div class="kit front">
-    <img data-img="face" width="1200" height="1200" alt="R2 Pro 正面，可拖动橙色拨钮，或点按下方圆形挡位窗">
-    <button class="toggle" aria-label="滑动或点按橙色小钮" aria-pressed="true"></button>
-    <button class="wheel" aria-label="轻点挡位窗换挡"></button>
+  <div class="hardware">
+   <div class="portrait">
+    <div class="arc" aria-hidden="true"><svg viewBox="0 0 500 500"></svg></div>
+    <div class="kit front">
+     <img class="knurl" data-img="face" width="1200" height="1200" alt="">
+     <img class="fixedFace" data-img="face" width="1200" height="1200" alt="R2 Pro，拨动橙色开关开合镜头，左右拖动外圈调焦">
+     <button class="toggle" aria-label="点按或滑动橙色拨钮开合镜头" aria-pressed="true"></button>
+     <button class="wheel" aria-label="点按挡位窗切换场景"></button>
+    </div>
+    <i class="witness" aria-hidden="true"></i>
+   </div>
+   <div class="gatePanel">
+    <div class="picker" role="group" aria-label="独立拨盖">
+     <button aria-pressed="true"><i class="symbol street"></i>打开</button>
+     <button aria-pressed="false"><i class="symbol dot"></i>合上</button>
+    </div>
+    <p class="keep">合上再打开，挡位和焦点都还在。</p>
    </div>
   </div>
- </div>
-</section>
-<section id="focus" aria-label="手动调焦">
- <div class="mid"><p class="kicker">手动调焦</p><h2>再近一点。</h2>
-  <p class="copy">轻转后环，微调合焦位置。<button class="previewFocus" aria-haspopup="dialog">试试对焦<svg aria-hidden="true"><use href="#expand"/></svg></button></p></div>
- <div class="edge" aria-hidden="true">
-  <div class="foot"><img data-img="ring" alt="" width="1340" height="536"></div>
-  <div class="moves"><img data-img="ring" alt="" width="1340" height="536"></div>
- </div>
- <div class="fine">
-  <div class="digits"><output for="focusInput">36°</output><span>前移 <strong>1.00</strong> mm</span></div>
-  <label class="ruler"><span class="ticks"></span><input type="range" id="focusInput" min="0" max="72" value="36" step="1" aria-label="调焦环转角"></label>
-  <div class="scale"><button>0°</button><button>36°</button><button>72°</button></div>
-  <p class="hint">左右拖动调焦环，体验 2 mm 行程</p>
+  <div class="live">
+   <div class="photoSlot">
+    <div class="finderPhoto">
+     <div class="negative">
+      <img class="diffuse" alt=""><img class="petal" alt=""><img class="bead" alt="">
+      <button class="target" aria-pressed="false" aria-label="对焦到花瓣"></button>
+      <button class="target" aria-pressed="true" aria-label="对焦到水珠"></button>
+     </div>
+     <div class="blade" aria-hidden="true"></div>
+     <button class="reopen"><i class="symbol street"></i>拨开镜头</button>
+     <button class="sceneSelect" aria-label="切换取景场景"><i class="symbol macro"></i><b>近摄</b><svg aria-hidden="true"><use href="#next"/></svg></button>
+     <button class="previewFocus round" aria-haspopup="dialog" aria-label="放大取景，试用侧面调焦环"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+     <div class="filmHUD"><span>MF</span><b>水珠合焦</b><small>取景模拟</small></div>
+    </div>
+   </div>
+   <div class="fineSlot">
+    <div class="fine">
+     <div class="digits"><span>调焦环 <output for="focusInput">56°</output></span><span>前移 <strong>1.56</strong> mm</span></div>
+     <label class="ruler"><span class="ticks"></span><input type="range" id="focusInput" min="0" max="72" value="56" step="1" aria-label="调焦环转角"></label>
+     <div class="scale"><button>0°</button><button>36°</button><button>72°</button></div>
+     <p class="hint">左右拖动镜头外圈，或轻点画中的对焦框。</p>
+    </div>
+   </div>
+   <div role="status" class="benchStatus"></div>
+  </div>
  </div>
 </section>
 <section id="editions" aria-label="款式与卡口">
@@ -202,22 +221,18 @@
   </div>
  </div>
 </dialog>
-<dialog id="finder" aria-label="近摄对焦模拟">
+<dialog id="finder" aria-label="放大取景与调焦">
  <button class="round quit" aria-label="关闭取景模拟" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
  <div class="viewer">
-  <div class="finderPhoto">
-   <div class="negative">
-    <img data-img="scene-1" alt="橙色花瓣和水珠，拨动调焦环切换合焦位置">
-    <img data-img="still-1" class="petal" alt=""><img data-img="still-1" class="bead" alt="">
-    <button aria-label="对焦到花瓣" class="target" aria-pressed="false"></button>
-    <button aria-label="对焦到水珠" class="target" aria-pressed="false"></button>
-   </div>
-   <span>MF</span><small>近摄 · 取景模拟</small>
-  </div>
   <div class="lensControls">
    <div class="aim" role="group" aria-label="选取合焦点"><button>花瓣</button><button>水珠</button></div>
-   <div class="focusDock"></div>
-   <p class="hint" aria-live="polite">左右拨动调焦环，观察焦点变化</p>
+   <div class="focusDock">
+    <div class="edge" aria-hidden="true">
+     <div class="foot"><img data-img="ring" alt="" width="1340" height="536"></div>
+     <div class="moves"><img data-img="ring" alt="" width="1340" height="536"></div>
+    </div>
+   </div>
+   <p class="hint" aria-live="polite">拖动侧面的调焦环，观察焦点变化。</p>
   </div>
  </div>
 </dialog>
