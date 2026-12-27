@@ -22,7 +22,7 @@
 <meta name="wx:share-image" content="https://rerollr2.top/pro/wechat-cover.jpg">
 <link rel="preload" as="image" href="optics/pro-sm.webp" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="image" href="optics/pro.webp" media="(min-width:760.01px)" fetchpriority="high">
-<link rel="stylesheet" href="pro.css?v=16"><script src="pro.js?v=16.1" defer></script>
+<link rel="stylesheet" href="pro.css?v=17"><script src="pro.js?v=17" defer></script>
 </head>
 <body>
 <img hidden src="wechat-cover.jpg" width="600" height="600" loading="lazy" fetchpriority="low" alt="">
@@ -88,6 +88,7 @@
  </div>
 </section>
 <section id="experience" aria-label="四挡影像">
+ <span id="cinema" aria-hidden="true"></span>
  <div class="control">
   <div><p class="kicker">四挡影像</p><h2>转一格，<br>换个世界。</h2></div>
   <div class="instrument">
@@ -109,28 +110,15 @@
    <img data-scene="3" width="1254" height="1254" alt="黑白画面中，海水像雾一样漫过礁石">
    <noscript><img class="on" src="optics/scene-0.webp" alt="沿着小巷骑向海边"></noscript>
   </div>
-  <div class="plate"><span>01</span> / 20</div>
+  <div class="plate"><span>01</span> / 05</div>
   <button class="round zoom" aria-label="放大画面，查看拍摄提示" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#expand"/></svg></button>
   <div class="caption" aria-live="polite" aria-atomic="true">
    <p class="optical">街拍 <i></i> QuickSnap · 32 mm</p><h3>下坡就是海。</h3><p class="poem">把一次性相机的镜片，带回街头。</p>
   </div>
-  <div class="photobar">
-   <div class="take" role="group" aria-label="当前挡位的五张照片"></div>
-   <div class="photoStep"><button aria-label="前一张照片"><svg><use href="#next"/></svg></button><button aria-label="后一张照片"><svg><use href="#next"/></svg></button></div>
-  </div>
  </div>
-</section>
-<section id="cinema" aria-label="电影胶片">
- <div class="reelBox">
-  <div class="deckhead">
-   <div class="filters" role="group" aria-label="按拍法筛选"><button>全部</button><button>街拍</button><button>近摄</button><button>光谱</button><button>针孔</button></div>
-   <div class="deckbuttons">
-    <button aria-label="浏览整卷" class="gridSwitch" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
-    <button aria-label="播放胶片" class="rollPlay"><svg><use href="#play"/></svg></button>
-   </div>
-  </div>
-  <div class="projector" tabindex="0" role="group" aria-label="左右滑动或用方向键浏览照片"><div class="stock"></div></div>
-  <div class="deckfoot"><span>RE:ROLL　/　R2 PRO</span><output></output><div><button aria-label="前一格"><svg><use href="#next"/></svg></button><button aria-label="后一格"><svg><use href="#next"/></svg></button></div></div>
+ <div class="reelBox" role="group" aria-label="当前挡位的电影胶片">
+  <div class="projector" tabindex="0" role="group" aria-label="拖动胶片或用方向键浏览，选择照片切换主画面"><div class="stock"></div></div>
+  <button aria-label="暂停胶片" class="rollPlay round"><svg aria-hidden="true"><use href="#pause"/></svg></button>
  </div>
 </section>
 <section id="cover" aria-label="独立拨盖">
