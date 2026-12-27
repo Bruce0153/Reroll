@@ -1,4 +1,4 @@
-const revision='rr-trio-v12-a071a0986b'
+const revision='rr-trio-v14-pro-6a'
 const local=()=>caches.open(revision)
 const scope=self.registration.scope
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
@@ -11,7 +11,7 @@ self.addEventListener('fetch',e=>{
  const req=e.request
  if(req.method!=='GET'||!req.url.startsWith(scope)||req.headers.has('range'))return
  const key=req.url.slice(scope.length)
- if(!/^(media10\/[\w-]+\.(webp|jpg|mp3|js)|icon-\d+\.png|favicon\.(ico|svg)|wechat-cover\.jpg|share\.jpg)$/.test(key))return
+ if(!/^(pro\/optics\/[\w-]+\.webp|media10\/[\w-]+\.(webp|jpg|mp3|js)|icon-\d+\.png|favicon\.(ico|svg)|wechat-cover\.jpg|share\.jpg)$/.test(key))return
  e.respondWith((async()=>{
   let cache
   try{cache=await local();const saved=await cache.match(req);if(saved)return saved}catch{}

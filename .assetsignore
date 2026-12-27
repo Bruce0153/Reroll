@@ -21,3 +21,10 @@
 !/media10/*.avif
 !/media10/*.mp3
 !/media10/turn.js
+!/pro/
+!/pro/index.html
+!/pro/*.css
+!/pro/*.js
+!/pro/*.jpg
+!/pro/optics/
+!/pro/optics/*.webp
