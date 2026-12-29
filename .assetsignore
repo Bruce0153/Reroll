@@ -21,6 +21,8 @@
 !/media10/*.avif
 !/media10/*.mp3
 !/media10/turn.js
+!/media24/
+!/media24/*.webp
 !/pro/
 !/pro/index.html
 !/pro/*.css
