@@ -4,27 +4,27 @@
       "name": "素面",
       "note": "细线收边，简洁的圆形轮廓。",
       "photos": [
-        "media10/r2-011.webp",
-        "media10/r2-012.webp",
-        "media10/r2-013.webp"
+        "media24/r2-011.webp",
+        "media24/r2-012.webp",
+        "media24/r2-013.webp"
       ]
     },
     "sol": {
       "name": "日晷",
       "note": "四十道刻纹，沿镜片向外舒展。",
       "photos": [
-        "media10/r2-015.webp",
-        "media10/r2-016.webp",
-        "media10/r2-017.webp"
+        "media24/r2-015.webp",
+        "media24/r2-016.webp",
+        "media24/r2-017.webp"
       ]
     },
     "galette": {
       "name": "花轮",
       "note": "九朵八瓣花，配上饼干般的滚边。",
       "photos": [
-        "media10/r2-019.webp",
-        "media10/r2-020.webp",
-        "media10/r2-021.webp"
+        "media24/r2-019.webp",
+        "media24/r2-020.webp",
+        "media24/r2-021.webp"
       ]
     }
   },
